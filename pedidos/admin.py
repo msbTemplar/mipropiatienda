@@ -9,7 +9,8 @@ class ItemPedidoInline(admin.TabularInline):
 
 @admin.register(Pedido)
 class PedidoAdmin(admin.ModelAdmin):
-    list_display = ('id', 'usuario', 'fecha_pedido', 'total_pedido', 'estado', 'pagado', 'metodo_pago')
+    list_display = ('id', 'usuario', 'fecha_pedido', 'total_pedido', 'estado', 'pagado', 'metodo_pago', 'ver_confirmacion')
+    list_display_links = ('id',)
     list_filter = ('estado', 'pagado', 'metodo_pago', 'fecha_pedido')
     search_fields = ('id', 'usuario__username', 'email_envio', 'nombre_envio')
     inlines = [ItemPedidoInline]
@@ -25,6 +26,13 @@ class PedidoAdmin(admin.ModelAdmin):
                        'ciudad_envio', 'provincia_envio', 'codigo_postal_envio', 'pais_envio')
         }),
     )
+
+    def ver_confirmacion(self, obj):
+        from django.utils.html import format_html
+        from django.urls import reverse
+        url = reverse('pedidos:order_confirmation', args=[obj.id])
+        return format_html('<a href="{}" target="_blank">Ver / WhatsApp</a>', url)
+    ver_confirmacion.short_description = 'Confirmaci?n'
 
     # --- Acción de administración para cancelar pedido y revertir stock ---
     actions = ['cancelar_pedidos_y_revertir_stock']
