@@ -17,16 +17,35 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# Cargar variables desde el .env de la APLICACION (no del PC/sistema).
+# El .env del proyecto tiene prioridad para que la app sea portable.
+def _load_project_env():
+    env_path = BASE_DIR / '.env'
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding='utf-8').splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        key, value = line.split('=', 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ[key] = value
+
+_load_project_env()
+
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-r%&g+gkxkmyta2sxu6rgznu=w5x^^^*nuqe7_+07r56gcpl5+('
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-cambia-esta-clave')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes', 'on')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h.strip() for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h.strip()]
 
 
 # Application definition
@@ -148,19 +167,15 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-EMAIL_BACKEND="django.core.mail.backends.smtp.EmailBackend"
-EMAIL_HOST="smtp.gmail.com"
-EMAIL_USE_TLS=True
-EMAIL_PORT=587
-EMAIL_HOST_USER="msb.duck@gmail.com"
-#EMAIL_HOST_PASSWORD="Moha.93345900"
-EMAIL_HOST_PASSWORD="vfkd npia eqsa cjog"
-#EMAIL_AUTH_PASSWORD="anbc ictn simy cfrq"
-#anbc ictn simy cfrq 
-#sfki wpcn sxib uojk     24052024
+EMAIL_BACKEND = os.environ.get('EMAIL_BACKEND', 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.gmail.com')
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True').lower() in ('1', 'true', 'yes', 'on')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
-DEFAULT_FROM_EMAIL = 'msb.duck@gmail.com' # La dirección desde la que se enviarán los correos
-SERVER_EMAIL = 'msb.duck@gmail.com' # Email para errores de Django
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', EMAIL_HOST_USER)  # La direcci?n desde la que se enviar?n los correos
+SERVER_EMAIL = os.environ.get('SERVER_EMAIL', EMAIL_HOST_USER)  # Email para errores de Django
 
 # EMAIL_HOST_USER = os.environ.get('EMAIL_USER') # Guarda tu email en una variable de entorno
 # EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD') # Guarda tu contraseña en una variable de entorno
@@ -195,5 +210,18 @@ DJANGO_TABLES2_TEMPLATE = "django_tables2/bootstrap5.html" # Asumiendo que usas 
 
 # Añade la configuración de PayPal.
 # Puedes usar la versión de sandbox para pruebas.
-PAYPAL_RECEIVER_EMAIL = 'sb-rctig44806024@business.example.com'
-PAYPAL_TEST = True # Cámbiarlo a False en producción
+PAYPAL_RECEIVER_EMAIL = os.environ.get('PAYPAL_RECEIVER_EMAIL', '')
+PAYPAL_TEST = os.environ.get('PAYPAL_TEST', 'True').lower() in ('1', 'true', 'yes', 'on')
+
+
+# Copia de seguridad (BD + fotos) enviada por email (solo superusuario).
+# Puedes definir BACKUP_EMAIL_RECIPIENTS en el entorno como lista separada por comas.
+_backup_recipients_env = os.environ.get('BACKUP_EMAIL_RECIPIENTS', '')
+BACKUP_EMAIL_RECIPIENTS = [e.strip() for e in _backup_recipients_env.split(',') if e.strip()] or [
+    'msb.motive@gmail.com',
+    'msb.duck@gmail.com',
+    'msb.tesla@gmail.com',
+    'msebti2@gmail.com',
+    'msb.acer@gmail.com',
+    'msb.windmark@gmail.com',
+]

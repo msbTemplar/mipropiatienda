@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Copia de seguridad | Ozaz Fashion{% endblock %}
+
+{% block main %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-label">Administración</span>
+        <h1>Copia de <span style="color: var(--accent); font-style: italic;">seguridad</span></h1>
+        <p>Genera un ZIP con la base de datos y todas las fotos de productos, y envíalo por correo.</p>
+    </div>
+</section>
+
+<section class="catalog-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="auth-card reveal">
+                    <div class="auth-card-body">
+                        <div class="d-flex align-items-start gap-3 mb-4">
+                            <div style="width:56px;height:56px;min-width:56px;background:var(--accent-soft);color:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            <div>
+                                <h2 style="font-family:'DM Sans',sans-serif;font-size:1.25rem;font-weight:700;margin:0 0 6px;color:var(--ink);">Backup completo (BD + fotos)</h2>
+                                <p style="margin:0;font-size:0.92rem;">Se comprimirá la base de datos y la carpeta <code>media/</code> (fotos de artículos) en un archivo ZIP y se enviará por email.</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-4 p-3" style="background:var(--paper-warm); border:1px solid var(--line); border-radius:14px;">
+                            <div style="font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px;">Destinatarios configurados</div>
+                            {% if configured_recipients %}
+                                <ul class="mb-0" style="padding-left:18px; color:var(--ink-muted); font-size:0.92rem;">
+                                    {% for email in configured_recipients %}
+                                        <li>{{ email }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="mb-0 text-danger" style="font-size:0.9rem;">No hay destinatarios configurados. Añade <code>BACKUP_EMAIL_RECIPIENTS</code> en el entorno o en <code>settings.py</code>.</p>
+                            {% endif %}
+                        </div>
+
+                        <form method="post" class="auth-form" id="backupForm">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="extra_email" class="form-label">Correo adicional (opcional)</label>
+                                <input type="email" class="form-control" id="extra_email" name="extra_email" placeholder="ejemplo@correo.com" value="{{ extra_email|default:'' }}">
+                                <div class="form-text">Si tu hermana quiere enviarlo a otra cuenta, escríbela aquí. Se enviará a esta dirección además de las configuradas.</div>
+                            </div>
+
+                            <div class="d-flex align-items-start gap-2 mb-4" style="font-size:0.84rem;color:var(--ink-soft);">
+                                <i class="bi bi-info-circle" style="margin-top:2px;"></i>
+                                <span>El envío puede tardar unos segundos según el tamaño. Gmail suele limitar adjuntos a ~25 MB.</span>
+                            </div>
+
+                            <button type="submit" class="auth-submit" id="backupSubmitBtn">
+                                <i class="bi bi-download"></i> Crear y enviar copia de seguridad
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const form = document.getElementById('backupForm');
+        const btn = document.getElementById('backupSubmitBtn');
+        if (!form) return;
+        form.addEventListener('submit', function () {
+            if (form.dataset.submitting === 'true') return;
+            form.dataset.submitting = 'true';
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Enviando copia...';
+            }
+            Swal.fire({
+                title: 'Enviando copia de seguridad',
+                text: 'Se está creando y enviando la copia. Por favor, espera...',
+                icon: 'info',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                showConfirmButton: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+        });
+    })();
+</script>
+{% endblock %}

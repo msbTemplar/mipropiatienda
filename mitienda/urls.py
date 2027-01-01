@@ -19,11 +19,12 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from core.views import home # Importa la vista home
+from core.views import home, backup_site # Importa la vista home
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'), # La URL de inicio
+    path('backup/', backup_site, name='backup_site'),
     # Incluye las URLs de autenticación de Django
     path('accounts/', include('django.contrib.auth.urls')), # Esto proporciona URLs como /accounts/login/, /accounts/logout/, etc.
     

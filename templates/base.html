@@ -78,6 +78,10 @@
                                         <li><a class="dropdown-item" href="{% url 'productos:admin_variaciones_producto_list' %}">Variaciones</a></li>
                                         <li><a class="dropdown-item" href="{% url 'productos:admin_imagenes_producto_list' %}">Imágenes</a></li>
                                         <li><a class="dropdown-item" href="{% url 'productos:admin_reportes_productos' %}">Reportes de inventario</a></li>
+                                        {% if request.user.is_superuser %}
+                                            <li><hr class="dropdown-divider"></li>
+                                            <li><a class="dropdown-item" href="{% url 'backup_site' %}"><i class="bi bi-cloud-arrow-up me-2"></i>Copia de seguridad (backup)</a></li>
+                                        {% endif %}
                                         <li><hr class="dropdown-divider"></li>
                                         <li><a class="dropdown-item" href="{% url 'admin:login' %}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Panel Django Admin</a></li>
                                     {% endif %}
