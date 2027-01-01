@@ -2,46 +2,241 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Inicio - Mi Tienda Online{% endblock %}
+{% block title %}Mi Tienda | Estilo que se siente{% endblock %}
+{% block meta_description %}Descubre una selección cuidada de productos con estilo. Calidad, diseño y una experiencia de compra pensada para enamorar.{% endblock %}
 
-{% block content %}
-    <div class="jumbotron jumbotron-fluid text-center bg-light py-5">
+{% block main %}
+
+    {# ==================== HERO ==================== #}
+    <section class="hero">
+        <div class="hero-grid"></div>
         <div class="container">
-            <h1 class="display-4">¡Bienvenido a Mi Tienda Online!</h1>
-            <p class="lead">Descubre la última moda y las mejores ofertas.</p>
-            <hr class="my-4">
-            <p>Explora nuestra amplia selección de productos.</p>
-            <a class="btn btn-primary btn-lg" href="{% url 'productos:productos_listado' %}" role="button">Ver Productos</a> {# Usamos el nombre de la URL #}
-        </div>
-    </div>
+            <div class="hero-content text-center">
+                <div class="hero-eyebrow reveal">
+                    <span class="dot"></span>
+                    Nueva colección disponible
+                </div>
+                <h1 class="hero-title reveal reveal-delay-1">
+                    Descubre lo que te hace
+                    <span class="line-accent">única.</span>
+                </h1>
+                <p class="hero-subtitle reveal reveal-delay-2">
+                    Productos seleccionados con cuidado, diseño con intención y una experiencia de compra que se siente tan bien como se ve.
+                </p>
+                <div class="hero-actions reveal reveal-delay-3">
+                    <a class="btn-brand" href="{% url 'productos:productos_listado' %}">
+                        Explorar colección <i class="bi bi-arrow-right"></i>
+                    </a>
+                    <a class="btn-brand-outline" href="{% url 'paginas:contacto' %}">
+                        Contáctanos
+                    </a>
+                </div>
+                <div class="hero-trust reveal reveal-delay-4">
+                    <span><i class="bi bi-shield-check"></i> Pago seguro</span>
+                    <span><i class="bi bi-truck"></i> Envío cuidado</span>
+                    <span><i class="bi bi-stars"></i> Calidad seleccionada</span>
+                </div>
+            </div>
 
-    <h2 class="text-center my-5">Productos Destacados</h2>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4"> {# Grid responsivo de Bootstrap #}
-        {% for producto in productos_destacados %}
-            <div class="col">
-                <div class="card h-100 shadow-sm">
-                    {% if producto.imagenes.first %}
-                        <img src="{{ producto.imagenes.first.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
-                    {% else %}
-                        <img src="{% static 'img/placeholder.png' %}" class="card-img-top" alt="Sin imagen" style="height: 200px; object-fit: cover;"> {# Necesitarás una imagen placeholder #}
-                    {% endif %}
-                    <div class="card-body d-flex flex-column">
-                        <h5 class="card-title">{{ producto.nombre }}</h5>
-                        <p class="card-text text-muted mb-auto">{{ producto.categoria.nombre }}</p>
-                        <p class="card-text fs-4 fw-bold mt-2">${{ producto.precio|floatformat:2 }}</p>
-                        <div class="mt-3">
-                            <a href="{% url 'productos:producto_detalle' producto.slug %}" class="btn btn-primary btn-sm w-100">Ver Detalles</a>
-                            {# <a href="#" class="btn btn-success btn-sm w-100 mt-2">Añadir al Carrito</a> #} {# Esto lo haremos más adelante #}
+            <div class="hero-visual reveal">
+                <div class="hero-card-stack">
+                    {% for producto in productos_destacados|slice:":3" %}
+                        <a href="{% url 'productos:producto_detalle' producto.slug %}" class="hero-product-card hpc-{{ forloop.counter }}" aria-label="Ver {{ producto.nombre }}">
+                            {% if producto.imagenes.first %}
+                                <img src="{{ producto.imagenes.first.imagen.url }}" alt="{{ producto.nombre }}">
+                            {% else %}
+                                <img src="{% static 'img/placeholder.png' %}" alt="{{ producto.nombre }}">
+                            {% endif %}
+                            <div class="hpc-body">
+                                <p class="hpc-name">{{ producto.nombre }}</p>
+                                <span class="hpc-price">{{ producto.precio|floatformat:2 }} €</span>
+                            </div>
+                        </a>
+                    {% empty %}
+                        <div class="hero-product-card hpc-1">
+                            <img src="{% static 'img/placeholder.png' %}" alt="Producto destacado">
+                            <div class="hpc-body">
+                                <p class="hpc-name">Tu próximo favorito</p>
+                                <span class="hpc-price">—</span>
+                            </div>
+                        </div>
+                        <div class="hero-product-card hpc-2">
+                            <img src="{% static 'img/placeholder.png' %}" alt="Producto destacado">
+                            <div class="hpc-body">
+                                <p class="hpc-name">Diseño con carácter</p>
+                                <span class="hpc-price">—</span>
+                            </div>
+                        </div>
+                        <div class="hero-product-card hpc-3">
+                            <img src="{% static 'img/placeholder.png' %}" alt="Producto destacado">
+                            <div class="hpc-body">
+                                <p class="hpc-name">Calidad que se nota</p>
+                                <span class="hpc-price">—</span>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ==================== FEATURES STRIP ==================== #}
+    <section class="features-strip">
+        <div class="container">
+            <div class="row g-2 g-md-4">
+                <div class="col-6 col-lg-3">
+                    <div class="feature-item reveal">
+                        <div class="feature-icon"><i class="bi bi-truck"></i></div>
+                        <div>
+                            <h6>Envío a tu puerta</h6>
+                            <p>Rápido y con cuidado</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-item reveal reveal-delay-1">
+                        <div class="feature-icon"><i class="bi bi-shield-lock"></i></div>
+                        <div>
+                            <h6>Pago 100% seguro</h6>
+                            <p>Protección en cada compra</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-item reveal reveal-delay-2">
+                        <div class="feature-icon"><i class="bi bi-gem"></i></div>
+                        <div>
+                            <h6>Calidad premium</h6>
+                            <p>Productos bien elegidos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-item reveal reveal-delay-3">
+                        <div class="feature-icon"><i class="bi bi-chat-heart"></i></div>
+                        <div>
+                            <h6>Atención cercana</h6>
+                            <p>Estamos para ayudarte</p>
                         </div>
                     </div>
                 </div>
             </div>
-        {% empty %}
-            <div class="col-12 text-center">
-                <p>No hay productos destacados disponibles en este momento.</p>
-            </div>
-        {% endfor %}
-    </div>
+        </div>
+    </section>
 
-    {# Espacio para el footer #}
+    {# ==================== FEATURED PRODUCTS ==================== #}
+    <section class="products-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <span class="section-label">Selección especial</span>
+                <h2 class="section-title">Productos <span class="accent-word">destacados</span></h2>
+                <p class="section-lead">Piezas elegidas por su calidad y estilo. Lo mejor de nuestra tienda, en un solo lugar.</p>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+                {% for producto in productos_destacados %}
+                    <div class="col reveal reveal-delay-{{ forloop.counter }}">
+                        <article class="product-card">
+                            <div class="product-card-media">
+                                <span class="product-badge">Destacado</span>
+                                <a href="{% url 'productos:producto_detalle' producto.slug %}">
+                                    {% if producto.imagenes.first %}
+                                        <img src="{{ producto.imagenes.first.imagen.url }}" alt="{{ producto.nombre }}" loading="lazy">
+                                    {% else %}
+                                        <img src="{% static 'img/placeholder.png' %}" alt="Sin imagen" loading="lazy">
+                                    {% endif %}
+                                </a>
+                                <div class="product-card-actions">
+                                    <a href="{% url 'productos:producto_detalle' producto.slug %}" class="btn-card">
+                                        Ver producto <i class="bi bi-arrow-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="product-card-body">
+                                <div class="product-category">{{ producto.categoria.nombre|default:"Colección" }}</div>
+                                <h3 class="product-name">
+                                    <a href="{% url 'productos:producto_detalle' producto.slug %}">{{ producto.nombre }}</a>
+                                </h3>
+                                <div class="product-price-row">
+                                    <p class="product-price"><span class="currency">€</span>{{ producto.precio|floatformat:2 }}</p>
+                                    <a href="{% url 'productos:producto_detalle' producto.slug %}" class="product-arrow" aria-label="Ver {{ producto.nombre }}">
+                                        <i class="bi bi-arrow-up-right"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="empty-state">
+                            <div class="empty-icon"><i class="bi bi-bag-heart"></i></div>
+                            <h3>Pronto habrá novedades</h3>
+                            <p>Estamos preparando productos increíbles para ti. Mientras tanto, explora el catálogo.</p>
+                            <a href="{% url 'productos:productos_listado' %}" class="btn-brand">Ver catálogo</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if productos_destacados %}
+                <div class="text-center mt-5 reveal">
+                    <a href="{% url 'productos:productos_listado' %}" class="btn-brand-outline">
+                        Ver toda la colección <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {# ==================== PROMO BANNER ==================== #}
+    <section class="promo-banner">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal">
+                    <span class="section-label">Por qué elegirnos</span>
+                    <h2 class="section-title">Una tienda pensada<br>para <span style="font-style:italic; color:#bfe3d8;">gustarte.</span></h2>
+                    <p>Cada detalle importa: desde la selección de productos hasta el momento en que abres tu pedido. Queremos que comprar aquí sea una experiencia que quieras repetir.</p>
+                    <ul class="promo-perks">
+                        <li><i class="bi bi-check-circle-fill"></i> Selección cuidada de productos de calidad</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Compra sencilla y segura en pocos pasos</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Atención cercana cuando la necesites</li>
+                    </ul>
+                    <a href="{% url 'productos:productos_listado' %}" class="btn-brand-light">
+                        Comprar ahora <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="col-lg-5 offset-lg-1 reveal reveal-delay-2">
+                    <div class="promo-visual">
+                        <div class="promo-stat">
+                            <div class="num">100%</div>
+                            <p class="label">Enfocados en tu satisfacción</p>
+                        </div>
+                        <div class="promo-stat">
+                            <div class="num">Curado</div>
+                            <p class="label">Cada producto elegido a mano</p>
+                        </div>
+                        <div class="promo-stat">
+                            <div class="num">Seguro</div>
+                            <p class="label">Tus pagos y datos protegidos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {# ==================== FINAL CTA ==================== #}
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card reveal">
+                <span class="section-label" style="justify-content:center;">Empieza hoy</span>
+                <h2 class="section-title">¿Lista para encontrar<br>tu próximo <span class="accent-word">favorito</span>?</h2>
+                <p class="section-lead mb-4">Explora la colección y descubre productos que encajan contigo.</p>
+                <a href="{% url 'productos:productos_listado' %}" class="btn-brand">
+                    Ir a la tienda <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
 {% endblock %}
