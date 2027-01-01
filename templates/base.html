@@ -5,8 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Mi Tienda{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}Descubre productos únicos con estilo. Calidad, diseño y una experiencia de compra que enamora.{% endblock %}">
+    <title>{% block title %}Ozaz Fashion{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Descubre la moda que te define. Estilo, calidad y una experiencia de compra que enamora en Ozaz Fashion.{% endblock %}">
+    <meta name="theme-color" content="#1f6f5c">
+    <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/favicon.svg' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,8 +27,8 @@
         <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container">
                 <a class="navbar-brand-wrap" href="{% url 'home' %}">
-                    <span class="brand-icon">M</span>
-                    <span>Mi Tienda<span class="brand-dot">.</span></span>
+                    <span class="brand-icon">O</span>
+                    <span>Ozaz Fashion<span class="brand-dot">.</span></span>
                 </a>
 
                 <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Abrir menú">
@@ -123,8 +126,8 @@
             <div class="row g-4 g-lg-5">
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-brand">
-                        <span class="brand-icon">M</span>
-                        <span>Mi Tienda<span class="brand-dot">.</span></span>
+                        <span class="brand-icon">O</span>
+                        <span>Ozaz Fashion<span class="brand-dot">.</span></span>
                     </div>
                     <p class="footer-about">Tu destino para descubrir productos con carácter. Seleccionamos calidad, diseño y detalles que marcan la diferencia.</p>
                     <div class="footer-social">
@@ -162,7 +165,7 @@
             </div>
 
             <div class="footer-bottom">
-                <p>© {% now "Y" %} Mi Tienda. Todos los derechos reservados.</p>
+                <p>© {% now "Y" %} Ozaz Fashion. Todos los derechos reservados.</p>
                 <div class="footer-bottom-links">
                     <a href="{% url 'productos:privacy_policy' %}">Privacidad</a>
                     <a href="{% url 'paginas:contacto' %}">Contacto</a>

@@ -2,45 +2,64 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Registrarse - Mi Tienda Online{% endblock %}
+{% block title %}Crear cuenta | Ozaz Fashion{% endblock %}
+{% block meta_description %}Crea tu cuenta en Ozaz Fashion y disfruta de una experiencia de compra más personal.{% endblock %}
 
-{% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white text-center">
-                <h4 class="mb-0">Crear una Cuenta</h4>
-            </div>
-            <div class="card-body">
-                <form method="post">
-                    {% csrf_token %} {# Esencial para la seguridad en formularios Django #}
-                    {% for field in form %}
-                        <div class="mb-3">
-                            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                            {{ field }}
-                            {% if field.help_text %}
-                                <div class="form-text">{{ field.help_text }}</div>
+{% block main %}
+<section class="auth-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+                <div class="auth-card reveal">
+                    <div class="auth-card-body">
+                        <a class="auth-brand" href="{% url 'home' %}">
+                            <span class="brand-icon">O</span>
+                            <span>Ozaz Fashion<span class="brand-dot">.</span></span>
+                        </a>
+
+                        <span class="section-label">Únete</span>
+                        <h1 class="auth-title">Crea tu cuenta</h1>
+                        <p class="auth-subtitle">Regístrate para comprar más rápido y guardar tus pedidos en un solo lugar.</p>
+
+                        <form method="post" class="auth-form" novalidate>
+                            {% csrf_token %}
+
+                            {% for field in form %}
+                                <div class="mb-3">
+                                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                    {{ field }}
+                                    {% if field.help_text %}
+                                        <div class="form-text">{{ field.help_text|safe }}</div>
+                                    {% endif %}
+                                    {% for error in field.errors %}
+                                        <div class="text-danger small mt-1">{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endfor %}
+
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger" role="alert">
+                                    {% for error in form.non_field_errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
                             {% endif %}
-                            {% for error in field.errors %}
-                                <div class="text-danger small">{{ error }}</div>
-                            {% endfor %}
-                        </div>
-                    {% endfor %}
-                    {% if form.non_field_errors %}
-                        <div class="alert alert-danger" role="alert">
-                            {% for error in form.non_field_errors %}
-                                {{ error }}
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-success mt-3">Registrarse</button>
+
+                            <button type="submit" class="auth-submit mt-2">
+                                Crear mi cuenta <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <div class="auth-divider"></div>
+
+                        <p class="auth-alt">
+                            ¿Ya tienes cuenta?
+                            <a href="{% url 'login' %}">Inicia sesión</a>
+                        </p>
                     </div>
-                </form>
-                <hr>
-                <p class="text-center">¿Ya tienes una cuenta? <a href="{% url 'login' %}">Iniciar Sesión</a></p>
+                </div>
             </div>
         </div>
     </div>
-</div>
+</section>
 {% endblock %}
