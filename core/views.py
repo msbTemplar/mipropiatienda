@@ -31,7 +31,7 @@ def backup_site(request):
         messages.error(request, 'No tienes permisos para acceder a esta seccion.')
         return redirect('home')
 
-    configured_recipients = list(getattr(settings, 'BACKUP_EMAIL_RECIPIENTS', []))
+    configured_recipients = [e.strip() for e in getattr(settings, 'BACKUP_EMAIL_RECIPIENTS', []) if e and e.strip()]
 
     if request.method == 'POST':
         extra_email = (request.POST.get('extra_email') or '').strip()
@@ -48,6 +48,9 @@ def backup_site(request):
                 })
             if extra_email not in recipients:
                 recipients.append(extra_email)
+
+        # Limpiar vacios por seguridad
+        recipients = [r.strip() for r in recipients if r and str(r).strip()]
 
         if not recipients:
             messages.error(request, 'No hay destinatarios configurados. Anade al menos un correo.')
