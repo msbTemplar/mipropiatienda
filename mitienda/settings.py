@@ -154,7 +154,7 @@ EMAIL_USE_TLS=True
 EMAIL_PORT=587
 EMAIL_HOST_USER="msb.duck@gmail.com"
 #EMAIL_HOST_PASSWORD="Moha.93345900"
-EMAIL_HOST_PASSWORD="sfki wpcn sxib uojk"
+EMAIL_HOST_PASSWORD="vfkd npia eqsa cjog"
 #EMAIL_AUTH_PASSWORD="anbc ictn simy cfrq"
 #anbc ictn simy cfrq 
 #sfki wpcn sxib uojk     24052024
@@ -170,6 +170,11 @@ SERVER_EMAIL = 'msb.duck@gmail.com' # Email para errores de Django
 # mitienda/settings.py
 
 AUTH_USER_MODEL = 'usuarios.CustomUser'
+
+AUTHENTICATION_BACKENDS = [
+    'usuarios.backends.EmailOrUsernameBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
 
 
 # URL a la que se redirige después de un login exitoso (ej. la página de inicio)
