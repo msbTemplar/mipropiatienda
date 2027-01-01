@@ -809,19 +809,50 @@ def checkout1(request):
     # ¡CORREGIDO! La plantilla ahora debería estar en 'pedidos/checkout.html'
     return render(request, 'pedidos/checkout.html', context)
 
-# --- Nueva vista de Confirmación de Pedido ---
+# --- Nueva vista de Confirmacion de Pedido ---
 def order_confirmation(request, pedido_id):
+    from urllib.parse import quote
+    from django.conf import settings as django_settings
+
     pedido = get_object_or_404(Pedido, id=pedido_id)
-    # Aquí puedes añadir lógica para verificar que el usuario sea el dueño del pedido
-    # if request.user.is_authenticated and pedido.usuario != request.user:
-    #    messages.error(request, "No tienes permiso para ver este pedido.")
-    #    return redirect('home') # O a una vista de "mis pedidos"
+    items_pedido = pedido.items.select_related('variacion_producto__producto').all()
+    total_pedido = pedido.get_total_cost()
+
+    lineas = [
+        f"Hola! He hecho un pedido en Ozaz Fashion.",
+        f"",
+        f"*Pedido:* #{pedido.id}",
+        f"*Nombre:* {pedido.nombre_envio}",
+        f"*Email:* {pedido.email_envio}",
+        f"*Direccion:* {pedido.direccion_envio_line1}" + (f", {pedido.direccion_envio_line2}" if pedido.direccion_envio_line2 else ""),
+        f"*Ciudad:* {pedido.ciudad_envio} ({pedido.codigo_postal_envio})",
+        f"*Provincia/Pais:* {pedido.provincia_envio} / {pedido.pais_envio}",
+        f"",
+        f"*Productos:*",
+    ]
+    for item in items_pedido:
+        nombre = item.variacion_producto.producto.nombre if item.variacion_producto and item.variacion_producto.producto else "Producto"
+        variacion = str(item.variacion_producto) if item.variacion_producto else ""
+        lineas.append(f"- {nombre} ({variacion}) x{item.cantidad} = {item.get_cost():.2f} EUR")
+    lineas += [
+        f"",
+        f"*Total:* {total_pedido:.2f} EUR",
+        f"*Metodo de pago:* {pedido.get_metodo_pago_display()}",
+        f"",
+        "Quedo atenta/o a la confirmacion. Gracias!",
+    ]
+    whatsapp_text = "\n".join(lineas)
+    whatsapp_number = getattr(django_settings, 'STORE_WHATSAPP_NUMBER', '').strip()
+    if whatsapp_number:
+        whatsapp_url = f"https://wa.me/{whatsapp_number}?text={quote(whatsapp_text)}"
+    else:
+        whatsapp_url = f"https://wa.me/?text={quote(whatsapp_text)}"
 
     context = {
         'pedido': pedido,
-        'items_pedido': pedido.items.all(),
-        # Asumiendo que get_total_cost() es un método de tu modelo Pedido
-        'total_pedido': pedido.get_total_cost(), 
+        'items_pedido': items_pedido,
+        'total_pedido': total_pedido,
+        'whatsapp_url': whatsapp_url,
+        'whatsapp_text': whatsapp_text,
     }
-    # ¡CORREGIDO! La plantilla ahora debería estar en 'pedidos/order_confirmation.html'
     return render(request, 'pedidos/order_confirmation.html', context)

@@ -214,6 +214,9 @@ PAYPAL_RECEIVER_EMAIL = os.environ.get('PAYPAL_RECEIVER_EMAIL', '')
 PAYPAL_TEST = os.environ.get('PAYPAL_TEST', 'True').lower() in ('1', 'true', 'yes', 'on')
 
 
+# WhatsApp de la tienda (numero en formato internacional sin +, ej: 34600111222)
+STORE_WHATSAPP_NUMBER = os.environ.get('STORE_WHATSAPP_NUMBER', '').strip().replace('+', '').replace(' ', '')
+
 # Copia de seguridad (BD + fotos) enviada por email (solo superusuario).
 # Puedes definir BACKUP_EMAIL_RECIPIENTS en el entorno como lista separada por comas.
 _backup_recipients_env = os.environ.get('BACKUP_EMAIL_RECIPIENTS', '')
