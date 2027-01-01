@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Ayuda / Aide | Ozaz Fashion{% endblock %}
+{% block meta_description %}Guía de compra en Ozaz Fashion (español y francés). Cómo comprar con o sin registro.{% endblock %}
+
+{% block main %}
+<section class="page-hero">
+    <div class="container">
+        <span class="section-label">Ayuda / Aide</span>
+        <h1>Guía de compra <span style="color:var(--accent); font-style:italic;">simple y cómoda</span></h1>
+        <p>Todo lo que necesitas para comprar en Ozaz Fashion. / Tout ce qu'il faut pour acheter chez Ozaz Fashion.</p>
+        <div class="mt-3 d-flex flex-wrap gap-3">
+            <a href="{% url 'paginas:ayuda_pdf' %}" class="btn-brand">
+                <i class="bi bi-file-earmark-pdf me-1"></i> Descargar PDF
+            </a>
+            <a href="{{ whatsapp_share_url }}" target="_blank" rel="noopener" class="btn" style="background:#25D366;color:#fff;border:none;border-radius:50px;font-weight:700;padding:14px 28px;display:inline-flex;align-items:center;gap:10px;">
+                <i class="bi bi-whatsapp"></i> Compartir por WhatsApp
+            </a>
+            <button onclick="window.print()" class="btn-brand-outline" style="cursor:pointer;">
+                <i class="bi bi-printer me-1"></i> Imprimir
+            </button>
+        </div>
+    </div>
+</section>
+
+<section class="catalog-wrap">
+    <div class="container">
+        <div class="row g-4">
+            <!-- ESPAÑOL -->
+            <div class="col-lg-6">
+                <div class="auth-card h-100 reveal">
+                    <div class="auth-card-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span style="font-size:1.6rem;">🇪🇸</span>
+                            <span class="section-label mb-0">Español</span>
+                        </div>
+                        <h2 style="font-size:1.9rem; margin-bottom:18px;">Cómo comprar en Ozaz Fashion</h2>
+
+                        <div class="mb-4 p-3" style="background:var(--accent-soft); border-radius:14px; border:1px solid #d7e9e2;">
+                            <p style="margin:0; color:var(--ink); font-weight:500;"><i class="bi bi-heart me-2" style="color:var(--accent);"></i>Puedes comprar <strong>con cuenta</strong> o <strong>sin registrarte</strong>. Tú eliges lo que te sea más cómodo.</p>
+                        </div>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">1) Opción A — Comprar sin registrarte</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Elige tu producto y añádelo al carrito.</li>
+                            <li>En el checkout, rellena tus datos de envío y confirma el pedido.</li>
+                            <li><strong>Guarda tu nº de pedido y tu correo</strong> (aparecen en la confirmación).</li>
+                            <li>Para ver tu pedido más tarde, entra en <strong>“Consultar pedido”</strong> (en el pie de página) e introduce tu nº de pedido y tu correo.</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">2) Opción B — Comprar con cuenta (recomendado)</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Crea una cuenta en <strong>“Crear cuenta”</strong> (solo una vez).</li>
+                            <li>Inicia sesión con tu usuario o tu correo.</li>
+                            <li>Así podrás ver <strong>todos tus pedidos</strong> en “Mi perfil y pedidos”.</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">3) Pasos para hacer un pedido</h3>
+                        <ol style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Entra en <strong>Colección</strong> y abre el producto que te guste.</li>
+                            <li>Elige la variación (talla/color) y la cantidad.</li>
+                            <li>Pulsa <strong>“Añadir al carrito”</strong>.</li>
+                            <li>Revisa tu carrito y pulsa <strong>“Finalizar compra”</strong>.</li>
+                            <li>Completa tus datos y confirma el pedido.</li>
+                        </ol>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">4) Después del pedido (WhatsApp)</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>En la página de confirmación verás un botón <strong>“Enviar por WhatsApp”</strong>.</li>
+                            <li>Se abre WhatsApp con el mensaje del pedido ya preparado. Solo tienes que pulsar <strong>Enviar</strong>.</li>
+                            <li>Es rápido y cómodo, no hace falta tener email.</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">5) ¿Necesitas ayuda?</h3>
+                        <p style="color:var(--ink-muted); margin-bottom:0;">Escríbenos desde la página de <a href="{% url 'paginas:contacto' %}">Contacto</a>. Estaremos encantadas de ayudarte.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FRANÇAIS -->
+            <div class="col-lg-6">
+                <div class="auth-card h-100 reveal">
+                    <div class="auth-card-body">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span style="font-size:1.6rem;">🇫🇷</span>
+                            <span class="section-label mb-0">Français</span>
+                        </div>
+                        <h2 style="font-size:1.9rem; margin-bottom:18px;">Comment acheter sur Ozaz Fashion</h2>
+
+                        <div class="mb-4 p-3" style="background:var(--accent-soft); border-radius:14px; border:1px solid #d7e9e2;">
+                            <p style="margin:0; color:var(--ink); font-weight:500;"><i class="bi bi-heart me-2" style="color:var(--accent);"></i>Vous pouvez acheter <strong>avec un compte</strong> ou <strong>sans vous inscrire</strong>. Choisissez ce qui est le plus pratique pour vous.</p>
+                        </div>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">1) Option A — Acheter sans inscription</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Choisissez votre produit et ajoutez-le au panier.</li>
+                            <li>Au paiement, remplissez vos informations de livraison et confirmez la commande.</li>
+                            <li><strong>Gardez votre numéro de commande et votre e-mail</strong> (affichés sur la confirmation).</li>
+                            <li>Pour voir votre commande plus tard, allez sur <strong>« Consulter la commande »</strong> (en bas de page) et entrez votre numéro de commande et votre e-mail.</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">2) Option B — Acheter avec un compte (recommandé)</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Créez un compte via <strong>« Créer un compte »</strong> (une seule fois).</li>
+                            <li>Connectez-vous avec votre nom d'utilisateur ou votre e-mail.</li>
+                            <li>Vous pourrez voir <strong>toutes vos commandes</strong> dans « Mon profil et commandes ».</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">3) Étapes pour passer une commande</h3>
+                        <ol style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Allez dans <strong>Collection</strong> et ouvrez le produit que vous aimez.</li>
+                            <li>Choisissez la variation (taille/couleur) et la quantité.</li>
+                            <li>Cliquez sur <strong>« Ajouter au panier »</strong>.</li>
+                            <li>Vérifiez votre panier puis cliquez sur <strong>« Finaliser l'achat »</strong>.</li>
+                            <li>Complétez vos informations et confirmez la commande.</li>
+                        </ol>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">4) Après la commande (WhatsApp)</h3>
+                        <ul style="color:var(--ink-muted); padding-left:18px; margin-bottom:20px;">
+                            <li>Sur la page de confirmation, vous verrez le bouton <strong>« Envoyer par WhatsApp »</strong>.</li>
+                            <li>WhatsApp s'ouvre avec le message de commande déjà prêt. Il vous suffit d'appuyer sur <strong>Envoyer</strong>.</li>
+                            <li>C'est rapide et pratique, pas besoin d'e-mail.</li>
+                        </ul>
+
+                        <h3 style="font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;margin-bottom:10px;">5) Besoin d'aide ?</h3>
+                        <p style="color:var(--ink-muted); margin-bottom:0;">Écrivez-nous depuis la page <a href="{% url 'paginas:contacto' %}">Contact</a>. Nous serons ravies de vous aider.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+            <p style="color:var(--ink-muted); margin-bottom:16px;">Gracias por confiar en Ozaz Fashion · Merci de faire confiance à Ozaz Fashion</p>
+            <a href="{% url 'productos:productos_listado' %}" class="btn-brand">Ver colección / Voir la collection <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+<style>
+@media print {
+    .site-header, .site-footer, .cookie-banner, #cookie-modal, .btn-brand, button[onclick="window.print()"] { display: none !important; }
+    .page-hero { padding: 20px 0 !important; }
+    .auth-card { box-shadow: none !important; }
+    body { background: #fff !important; }
+    a { text-decoration: none; color: #000; }
+}
+</style>
+{% endblock %}
