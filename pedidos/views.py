@@ -843,6 +843,12 @@ def order_confirmation(request, pedido_id):
     ]
     whatsapp_text = "\n".join(lineas)
     whatsapp_number = getattr(django_settings, 'STORE_WHATSAPP_NUMBER', '').strip()
+    if not whatsapp_number:
+        try:
+            from core.models import SiteSettings
+            whatsapp_number = (SiteSettings.get_solo().whatsapp_numero or '').strip().replace('+', '').replace(' ', '')
+        except Exception:
+            whatsapp_number = ''
     if whatsapp_number:
         whatsapp_url = f"https://wa.me/{whatsapp_number}?text={quote(whatsapp_text)}"
     else:

@@ -84,6 +84,7 @@
                                         {% if request.user.is_superuser %}
                                             <li><hr class="dropdown-divider"></li>
                                             <li><a class="dropdown-item" href="{% url 'backup_site' %}"><i class="bi bi-cloud-arrow-up me-2"></i>Copia de seguridad (backup)</a></li>
+                                            <li><a class="dropdown-item" href="{% url 'ayuda_admin' %}"><i class="bi bi-journal-text me-2"></i>Gu?a de administraci?n</a></li>
                                         {% endif %}
                                         <li><hr class="dropdown-divider"></li>
                                         <li><a class="dropdown-item" href="{% url 'admin:login' %}" target="_blank"><i class="bi bi-box-arrow-up-right me-2"></i>Panel Django Admin</a></li>
@@ -134,21 +135,26 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="footer-brand">
                         <span class="brand-icon">O</span>
-                        <span>Ozaz Fashion<span class="brand-dot">.</span></span>
+                        <span>{% if site_settings %}{{ site_settings.nombre_tienda }}{% else %}Ozaz Fashion{% endif %}<span class="brand-dot">.</span></span>
                     </div>
-                    <p class="footer-about">Tu destino para descubrir productos con carácter. Seleccionamos calidad, diseño y detalles que marcan la diferencia.</p>
+                    <p class="footer-about">{% if site_settings and site_settings.eslogan_footer %}{{ site_settings.eslogan_footer }}{% else %}Tu destino para descubrir productos con car?cter. Seleccionamos calidad, dise?o y detalles que marcan la diferencia.{% endif %}</p>
                     <div class="footer-social">
-                        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                        <a href="#" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
-                        <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        {% if site_settings and site_settings.facebook_url %}<a href="{{ site_settings.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>{% endif %}
+                        {% if site_settings and site_settings.instagram_url %}<a href="{{ site_settings.instagram_url }}" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>{% endif %}
+                        {% if site_settings and site_settings.twitter_url %}<a href="{{ site_settings.twitter_url }}" target="_blank" rel="noopener" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>{% endif %}
+                        {% if site_settings and site_settings.tiktok_url %}<a href="{{ site_settings.tiktok_url }}" target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>{% endif %}
+                        {% if site_settings and site_settings.whatsapp_numero %}
+                            <a href="https://wa.me/{{ site_settings.whatsapp_numero }}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        {% else %}
+                            <a href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                        {% endif %}
                     </div>
                 </div>
                 <div class="col-6 col-lg-2 col-md-6">
                     <h5 class="footer-title">Tienda</h5>
                     <ul class="footer-links">
                         <li><a href="{% url 'home' %}">Inicio</a></li>
-                        <li><a href="{% url 'productos:productos_listado' %}">Colección</a></li>
+                        <li><a href="{% url 'productos:productos_listado' %}">Colecci?n</a></li>
                         <li><a href="{% url 'pedidos:view_cart' %}">Carrito</a></li>
                         <li><a href="{% url 'paginas:contacto' %}">Contacto</a></li>
                     </ul>
@@ -156,25 +162,26 @@
                 <div class="col-6 col-lg-3 col-md-6">
                     <h5 class="footer-title">Ayuda</h5>
                     <ul class="footer-links">
-                        <li><a href="{% url 'paginas:contacto' %}">Preguntas frecuentes</a></li>
-                        <li><a href="{% url 'productos:privacy_policy' %}">Política de privacidad</a></li>
                         <li><a href="{% url 'paginas:ayuda' %}">Ayuda / Guide</a></li>
                         <li><a href="{% url 'pedidos:consultar_pedido' %}">Consultar pedido</a></li>
+                        <li><a href="{% url 'paginas:contacto' %}">Preguntas frecuentes</a></li>
+                        <li><a href="{% url 'productos:privacy_policy' %}">Pol?tica de privacidad</a></li>
                         <li><a href="{% url 'usuarios:ver_perfil' %}">Mi cuenta</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <h5 class="footer-title">Contacto</h5>
                     <ul class="footer-links footer-contact">
-                        <li><i class="bi bi-envelope"></i><span>msb.duck@gmail.com</span></li>
-                        <li><i class="bi bi-geo-alt"></i><span>España</span></li>
-                        <li><i class="bi bi-clock"></i><span>Lun - Vie: 9:00 - 18:00</span></li>
+                        <li><i class="bi bi-envelope"></i><span>{% if site_settings and site_settings.email_contacto %}{{ site_settings.email_contacto }}{% else %}msb.duck@gmail.com{% endif %}</span></li>
+                        {% if site_settings and site_settings.telefono %}<li><i class="bi bi-telephone"></i><span>{{ site_settings.telefono }}</span></li>{% endif %}
+                        <li><i class="bi bi-geo-alt"></i><span>{% if site_settings and site_settings.direccion %}{{ site_settings.direccion }}{% else %}Marruecos{% endif %}</span></li>
+                        <li><i class="bi bi-clock"></i><span>{% if site_settings and site_settings.horario %}{{ site_settings.horario }}{% else %}Lun - Vie: 9:00 - 18:00{% endif %}</span></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>© {% now "Y" %} Ozaz Fashion. Todos los derechos reservados.</p>
+                <p>? {% now "Y" %} {% if site_settings %}{{ site_settings.nombre_tienda }}{% else %}Ozaz Fashion{% endif %}. Todos los derechos reservados.</p>
                 <div class="footer-bottom-links">
                     <a href="{% url 'productos:privacy_policy' %}">Privacidad</a>
                     <a href="{% url 'paginas:contacto' %}">Contacto</a>
