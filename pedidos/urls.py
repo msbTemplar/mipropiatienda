@@ -14,6 +14,7 @@ urlpatterns = [
     # URLs de Checkout y Pedido
     path('checkout/', views.checkout, name='checkout'),
     path('order-confirmation/<int:pedido_id>/', views.order_confirmation, name='order_confirmation'),
+    path('consultar-pedido/', views.consultar_pedido, name='consultar_pedido'),
     path('cancelar-pedido/<int:pedido_id>/', views.cancelar_pedido, name='cancelar_pedido'),
     #path('pago-paypal/', views.pago_paypal, name='pago_paypal'), # La nueva URL
     

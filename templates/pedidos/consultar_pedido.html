@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Consultar pedido | Ozaz Fashion{% endblock %}
+{% block meta_description %}Consulta tu pedido con tu número de pedido y correo electrónico.{% endblock %}
+
+{% block main %}
+<section class="auth-wrap">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-5 col-xl-5">
+                <div class="auth-card reveal">
+                    <div class="auth-card-body">
+                        <a class="auth-brand" href="{% url 'home' %}">
+                            <span class="brand-icon">O</span>
+                            <span>Ozaz Fashion<span class="brand-dot">.</span></span>
+                        </a>
+
+                        <span class="section-label">Mis pedidos</span>
+                        <h1 class="auth-title">Consultar pedido</h1>
+                        <p class="auth-subtitle">Si compraste sin registrarte, introduce tu número de pedido y el correo que usaste para verlo.</p>
+
+                        {% if error %}
+                            <div class="alert alert-danger" role="alert">
+                                <i class="bi bi-exclamation-circle me-2"></i>{{ error }}
+                            </div>
+                        {% endif %}
+
+                        <form method="post" class="auth-form">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="pedido_id" class="form-label">Número de pedido</label>
+                                <input type="number" class="form-control" id="pedido_id" name="pedido_id" placeholder="Ej: 40" value="{{ pedido_id|default:'' }}" min="1" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email_envio" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="email_envio" name="email_envio" placeholder="El correo que pusiste en el pedido" value="{{ email_envio|default:'' }}" required>
+                            </div>
+                            <button type="submit" class="auth-submit">
+                                Ver mi pedido <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </form>
+
+                        <div class="auth-divider"></div>
+                        <p class="auth-alt">
+                            ¿Tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a> para ver todos tus pedidos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -87,6 +87,13 @@
                     {% endif %}
                     <a href="{% url 'productos:productos_listado' %}" class="btn-brand-outline">Seguir comprando</a>
                 </div>
+
+                {% if not user.is_authenticated %}
+                    <div class="mt-4 p-3 text-center" style="background:var(--paper-warm);border:1px solid var(--line);border-radius:14px;">
+                        <p class="mb-1" style="font-size:0.9rem;color:var(--ink-muted);"><i class="bi bi-info-circle me-1"></i>?Compraste sin registrarte? Guarda tu <strong>n? de pedido (#{{ pedido.id }})</strong> y tu correo.</p>
+                        <a href="{% url 'pedidos:consultar_pedido' %}" style="font-weight:600;">Consultar mi pedido m?s tarde</a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>

@@ -856,3 +856,24 @@ def order_confirmation(request, pedido_id):
         'whatsapp_text': whatsapp_text,
     }
     return render(request, 'pedidos/order_confirmation.html', context)
+
+def consultar_pedido(request):
+    pedido_id = (request.POST.get('pedido_id') or request.GET.get('pedido_id') or '').strip()
+    email = (request.POST.get('email_envio') or request.GET.get('email_envio') or '').strip()
+    error = None
+
+    if request.method == 'POST':
+        if not pedido_id or not email:
+            error = 'Introduce el n?mero de pedido y el correo electr?nico.'
+        else:
+            try:
+                pedido = Pedido.objects.get(id=int(pedido_id), email_envio__iexact=email)
+                return redirect('pedidos:order_confirmation', pedido_id=pedido.id)
+            except (Pedido.DoesNotExist, ValueError, TypeError):
+                error = 'No encontramos un pedido con esos datos. Revisa el n?mero y el correo.'
+
+    return render(request, 'pedidos/consultar_pedido.html', {
+        'pedido_id': pedido_id,
+        'email_envio': email,
+        'error': error,
+    })
