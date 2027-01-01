@@ -123,3 +123,106 @@ def backup_site(request):
         'configured_recipients': configured_recipients,
         'extra_email': '',
     })
+
+
+@login_required
+def ayuda_admin_view(request):
+    if not request.user.is_superuser:
+        messages.error(request, 'No tienes permisos para acceder a esta secci?n.')
+        return redirect('home')
+    from urllib.parse import quote
+    pdf_url = request.build_absolute_uri('/ayuda-admin/pdf/')
+    whatsapp_text = (
+        "Guía admin Ozaz Fashion (configuración de la web):\n" + pdf_url
+    )
+    numero = ''
+    try:
+        from core.models import SiteSettings
+        numero = (SiteSettings.get_solo().whatsapp_numero or '').strip().replace('+','').replace(' ','')
+    except Exception:
+        pass
+    if not numero:
+        from django.conf import settings as djsettings
+        numero = getattr(djsettings, 'STORE_WHATSAPP_NUMBER', '').strip()
+    if numero:
+        whatsapp_share_url = f"https://wa.me/{numero}?text={quote(whatsapp_text)}"
+    else:
+        whatsapp_share_url = f"https://wa.me/?text={quote(whatsapp_text)}"
+    return render(request, 'core/ayuda_admin.html', {
+        'pdf_url': pdf_url,
+        'whatsapp_share_url': whatsapp_share_url,
+    })
+
+
+@login_required
+def ayuda_admin_pdf_view(request):
+    if not request.user.is_superuser:
+        messages.error(request, 'No tienes permisos para acceder a esta sección.')
+        return redirect('home')
+    from django.http import HttpResponse
+    from weasyprint import HTML
+
+    html = r'''
+    <html><head><meta charset="utf-8">
+    <style>
+      @page { size: A4; margin: 20mm 15mm; }
+      body { font-family: DejaVu Sans, Arial, sans-serif; color:#1c1c1a; font-size:10.5pt; line-height:1.5; }
+      h1 { color:#1f6f5c; font-size:22pt; margin:0 0 6px; }
+      h2 { font-size:13pt; margin:16px 0 6px; color:#1c1c1a; }
+      p, li { font-size:10pt; }
+      .box { background:#e7f2ee; padding:10px 12px; border-radius:8px; margin:10px 0; }
+      .muted { color:#666; }
+      ul { margin:6px 0 10px 18px; }
+      code { background:#f3f0ea; padding:1px 4px; border-radius:4px; }
+    </style></head><body>
+      <h1>Guía de administración - Ozaz Fashion</h1>
+      <p class="muted">Solo para administradora/superusuario. Aquí está dónde configurar todo.</p>
+
+      <div class="box"><strong>Importante:</strong> la hermana/admin puede cambiar textos y datos desde el panel, sin tocar código.</div>
+      
+      <h2>1) Datos de la web (pie de página, contacto, WhatsApp)</h2>
+      <ul>
+        <li>Entra en <strong>/admin/</strong> con tu usuario superadmin.</li>
+        <li>Ve a <strong>Core &gt; Configuración del sitio</strong>.</li>
+        <li>Aquí puedes cambiar: nombre tienda, texto del pie, email, teléfono, WhatsApp, dirección, horario y redes sociales (Instagram/Facebook/Twitter/TikTok).</li>
+        <li>WhatsApp: poner número internacional sin + (ej. 212XXXXXXXXX).</li>
+      </ul>
+
+      <h2>2) Productos / categorías / marcas / fotos</h2>
+      <ul>
+        <li>Desde el menú de administración de la web (arriba a la derecha, con tu usuario) o desde <strong>/admin/</strong>.</li>
+        <li>Gestionar productos, categorías, marcas, variaciones e imágenes.</li>
+      </ul>
+
+      <h2>3) Pedidos</h2>
+      <ul>
+        <li>Ver pedidos en <strong>/admin/pedidos/pedido/</strong>.</li>
+        <li>Desde aquí puedes abrir la confirmación del pedido y usar el botón de WhatsApp.</li>
+        <li>Los clientes registrados ven sus pedidos en "Mi perfil y pedidos".</li>
+        <li>Los clientes sin cuenta pueden consultar con "Consultar pedido" (número de pedido + email).</li>
+      </ul>
+
+      <h2>4) Copia de seguridad (backup)</h2>
+      <ul>
+        <li>Menú admin &gt; <strong>Copia de seguridad (backup)</strong> o <strong>/backup/</strong>.</li>
+        <li>Genera ZIP con base de datos + fotos y lo envía por email.</li>
+        <li>Se puede añadir un correo extra antes de enviar.</li>
+      </ul>
+
+      <h2>5) Ayuda para clientes</h2>
+      <ul>
+        <li>Página pública: <strong>/paginas/ayuda/</strong> (menú "Ayuda").</li>
+        <li>Tiene guía en español/francés y se puede descargar en PDF o compartir por WhatsApp.</li>
+      </ul>
+
+      <h2>6) Recomendación</h2>
+      <ul>
+        <li>No tocar código para cambios normales.</li>
+        <li>Hacer backups de vez en cuando desde /backup/.</li>
+      </ul>
+    </body></html>
+    '''
+    pdf = HTML(string=html).write_pdf()
+    response = HttpResponse(pdf, content_type='application/pdf')
+    response['Content-Disposition'] = 'attachment; filename="guia-admin-ozaz-fashion.pdf"'
+    return response

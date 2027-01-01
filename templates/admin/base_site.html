@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Ozaz Fashion Admin{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/admin-ozaz.css' %}">
+<style>
+  #branding h1, #branding h1 a:link, #branding h1 a:visited { color:#fff !important; }
+</style>
+{% endblock %}
+
+{% block branding %}
+<h1 id="site-name"><a href="{% url 'admin:index' %}">Ozaz Fashion<span class="oz-dot">.</span> <span style="font-family:'DM Sans',sans-serif;font-size:.72em;font-weight:500;opacity:.8;margin-left:6px;">Administración</span></a></h1>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

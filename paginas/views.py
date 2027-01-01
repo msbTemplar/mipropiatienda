@@ -55,8 +55,8 @@ def ayuda_view(request):
     pdf_url = request.build_absolute_uri('/paginas/ayuda/pdf/')
     from urllib.parse import quote
     whatsapp_text = (
-        "Hola! Te comparto la gu?a de compra de Ozaz Fashion (ES/FR).\n"
-        "Aqu? puedes descargarla en PDF:\n" + pdf_url
+        "Hola! Te comparto la guía de compra de Ozaz Fashion (ES/FR).\n"
+        "Aquí puedes descargarla en PDF:\n" + pdf_url
     )
     whatsapp_share_url = f"https://wa.me/?text={quote(whatsapp_text)}"
     return render(request, 'paginas/ayuda.html', {
@@ -90,13 +90,13 @@ def ayuda_pdf_view(request):
     </style>
     </head><body>
       <div class="badge">Ozaz Fashion</div>
-      <h1>Gu?a de compra / Guide d'achat</h1>
-      <p class="sub">Espa?ol + Fran?ais ? Informaci?n para comprar f?cil y c?modo / Infos pour acheter facilement.</p>
+      <h1>Guía de compra / Guide d'achat</h1>
+      <p class="sub">Español + Français ? Información para comprar fácil y cómodo / Infos pour acheter facilement.</p>
 
-      <h2>???? Espa?ol</h2>
-      <div class="box"><strong>Puedes comprar con cuenta o sin registrarte.</strong> T? eliges lo que te sea m?s c?modo.</div>
+      <h2>???? Español</h2>
+      <div class="box"><strong>Puedes comprar con cuenta o sin registrarte.</strong> Tú eliges lo que te sea más cómodo.</div>
 
-      <h3>Opci?n A ? Comprar sin registrarte</h3>
+      <h3>Opción A ? Comprar sin registrarte</h3>
       <ul>
         <li>Elige tu producto y a??delo al carrito.</li>
         <li>En el checkout, rellena tus datos de env?o y confirma el pedido.</li>
@@ -104,7 +104,7 @@ def ayuda_pdf_view(request):
         <li>Para ver tu pedido m?s tarde, entra en <strong>?Consultar pedido?</strong> en la web e introduce tu n? de pedido y tu correo.</li>
       </ul>
 
-      <h3>Opci?n B ? Comprar con cuenta (recomendado)</h3>
+      <h3>Opción B ? Comprar con cuenta (recomendado)</h3>
       <ul>
         <li>Crea una cuenta en ?Crear cuenta? (solo una vez).</li>
         <li>Inicia sesi?n con tu usuario o tu correo.</li>
@@ -113,35 +113,35 @@ def ayuda_pdf_view(request):
 
       <h3>Pasos para hacer un pedido</h3>
       <ol>
-        <li>Entra en Colecci?n y abre el producto que te guste.</li>
-        <li>Elige la variaci?n (talla/color) y la cantidad.</li>
-        <li>Pulsa ?A?adir al carrito?.</li>
-        <li>Revisa tu carrito y pulsa ?Finalizar compra?.</li>
+        <li>Entra en Colección y abre el producto que te guste.</li>
+        <li>Elige la variación (talla/color) y la cantidad.</li>
+        <li>Pulsa "Añadir al carrito".</li>
+        <li>Revisa tu carrito y pulsa "Finalizar compra".</li>
         <li>Completa tus datos y confirma el pedido.</li>
       </ol>
 
-      <h3>Despu?s del pedido (WhatsApp)</h3>
+      <h3>Después del pedido (WhatsApp)</h3>
       <ul>
-        <li>En la confirmaci?n ver?s el bot?n ?Enviar por WhatsApp?.</li>
+        <li>En la confirmación verás el botón "Enviar por WhatsApp".</li>
         <li>Se abre WhatsApp con el mensaje ya preparado. Solo pulsa Enviar.</li>
       </ul>
 
       <div class="hr"></div>
 
-      <h2>???? Fran?ais</h2>
+      <h2>???? Français</h2>
       <div class="box"><strong>Vous pouvez acheter avec un compte ou sans vous inscrire.</strong> Choisissez ce qui est le plus pratique pour vous.</div>
-
+      
       <h3>Option A ? Acheter sans inscription</h3>
       <ul>
         <li>Choisissez votre produit et ajoutez-le au panier.</li>
         <li>Au paiement, remplissez vos informations de livraison et confirmez la commande.</li>
-        <li><strong>Gardez votre num?ro de commande et votre e-mail</strong> (affich?s sur la confirmation).</li>
-        <li>Pour voir votre commande plus tard, allez sur <strong>? Consulter la commande ?</strong> sur le site et entrez votre num?ro et votre e-mail.</li>
+        <li><strong>Gardez votre numéro de commande et votre e-mail</strong> (affich?s sur la confirmation).</li>
+        <li>Pour voir votre commande plus tard, allez sur <strong>? Consulter la commande ?</strong> sur le site et entrez votre numéro et votre e-mail.</li>
       </ul>
 
       <h3>Option B ? Acheter avec un compte (recommand?)</h3>
       <ul>
-        <li>Cr?ez un compte via ? Cr?er un compte ? (une seule fois).</li>
+        <li>Créez un compte via ? Cr?er un compte ? (une seule fois).</li>
         <li>Connectez-vous avec votre nom d'utilisateur ou votre e-mail.</li>
         <li>Vous pourrez voir toutes vos commandes dans ? Mon profil et commandes ?.</li>
       </ul>
